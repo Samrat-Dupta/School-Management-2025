@@ -10,7 +10,7 @@ import java.util.List;
 @RestController
 @RequestMapping("/student/api")
 public class StudentController {
-    //here we are using hashing for database operation(CRUD)
+    //here we are using hashing for database operations(CRUD)
     HashMap<Integer, Student> studentDB = new HashMap<>();
 
     @PostMapping("/save")

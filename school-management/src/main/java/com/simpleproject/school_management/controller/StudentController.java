@@ -23,12 +23,14 @@ public class StudentController {
     public HashMap<Integer, Student> getAllStudent(){
         return studentDB;
     }
+
     @GetMapping("/find/{Studentid}")
     //@PathVariable - input is sent in the url path(endpoint)
     public Student getStudentById(@PathVariable("Studentid") int studentId){
         Student student = studentDB.get(studentId);
         return student;
     }
+
     //@RequestParam - it take the input in the form of a request parameter as a query
     @GetMapping("/findByName")
     public Student getStudentByName(@RequestParam("name") String name){
@@ -62,4 +64,23 @@ public class StudentController {
         return studentList;
     }
 
+    @DeleteMapping("/delete/{studentid}")
+    public String deleteStudentById(@PathVariable("studentid") int studentId){
+        studentDB.remove(studentId);
+        return "Student id with " + studentId+" got deleted ";
+    }
+
+    @PutMapping("/update/{studentid}")
+    public String updateStudent(@PathVariable("studentid") int studentId, @RequestBody Student studentRequest){
+        //find the student details with the id
+        //if student present update the result
+        //else not update
+        Student student = studentDB.get(studentId);
+        if(student!= null){
+            studentDB.put(studentId, studentRequest);
+            return "student updated successfully";
+        } else{
+            return "student not found cannot update";
+        }
+    }
 }
